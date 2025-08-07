@@ -1,0 +1,13 @@
+|-- assets
+    |-- css
+        |-- form-styles.css
+        |-- style.css
+    |-- img
+        |-- webbrilliance.png
+    |-- js
+        |-- html2canvas.min.js
+        |-- jquery.min.js
+        |-- jspdf.min.js
+        |-- main.js
+|-- index.html
+|-- package-lock.json

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+  <head>
+    <!-- Meta Tags -->
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Laralink" />
+    <!-- Site Title -->
+    <title>
+      Web Brilliance Invoice - IT Services, Web Development & SEO Billing
+    </title>
+
+    <meta
+      name="description"
+      content="Official invoice from Web Brilliance for IT services including website development, SEO, and digital marketing. Download PDF invoices securely."
+    />
+
+    <meta
+      name="keywords"
+      content="Web Brilliance, IT services invoice, website development invoice, SEO invoice, digital marketing invoice, web design billing, marketing invoice, PDF invoice download"
+    />
+
+    <meta name="author" content="Web Brilliance - IT & Digital Solutions" />
+
+    <meta
+      property="og:title"
+      content="Web Brilliance Invoice - Professional IT Billing"
+    />
+    <meta
+      property="og:description"
+      content="Download official invoice for services like web development, SEO, and marketing from Web Brilliance."
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/form-styles.css" />
+  </head>
+
+  <body>
+    <!-- Invoice Input Form -->
+    <div class="tm_invoice_form_wrap" id="tm_invoice_form">
+      <div class="tm_invoice_form">
+        <h2 class="tm_form_title">Generate Invoice</h2>
+        <div class="tm_form_grid">
+          <div class="tm_form_section">
+            <h3>Invoice Details</h3>
+            <div class="tm_form_group">
+              <label>Invoice Date:</label>
+              <input type="date" id="invoice_date" class="tm_form_input" />
+            </div>
+            <div class="tm_form_group">
+              <label>Serial Number:</label>
+              <input
+                type="text"
+                id="serial_number"
+                class="tm_form_input"
+                placeholder="WB230912"
+              />
+            </div>
+          </div>
+
+          <div class="tm_form_section">
+            <h3>Company Information</h3>
+            <div class="tm_form_group">
+              <label>Company Address:</label>
+              <textarea
+                id="company_address"
+                class="tm_form_input"
+                rows="3"
+                placeholder="Chennai, Guindy"
+              ></textarea>
+            </div>
+            <div class="tm_form_group">
+              <label>Phone:</label>
+              <input
+                type="text"
+                id="company_phone"
+                class="tm_form_input"
+                placeholder="+91 9944665020"
+              />
+            </div>
+            <div class="tm_form_group">
+              <label>Email:</label>
+              <input
+                type="email"
+                id="company_email"
+                class="tm_form_input"
+                placeholder="webbrillianceofficial@gmail.com"
+              />
+            </div>
+            <div class="tm_form_group">
+              <label>Website:</label>
+              <input
+                type="text"
+                id="company_website"
+                class="tm_form_input"
+                placeholder="webbrilliance.netlify.app"
+              />
+            </div>
+          </div>
+
+          <div class="tm_form_section">
+            <h3>Bill To</h3>
+            <div class="tm_form_group">
+              <label>Client Name:</label>
+              <input
+                type="text"
+                id="client_name"
+                class="tm_form_input"
+                placeholder="Lowell H. Dominguez"
+              />
+            </div>
+            <div class="tm_form_group">
+              <label>Client Address:</label>
+              <textarea
+                id="client_address"
+                class="tm_form_input"
+                rows="3"
+                placeholder="84 Spilman Street, London&#10;CIF 675432098"
+              ></textarea>
+            </div>
+            <div class="tm_form_group">
+              <label>Client Email:</label>
+              <input
+                type="email"
+                id="client_email"
+                class="tm_form_input"
+                placeholder="client@example.com"
+              />
+            </div>
+            <div class="tm_form_group">
+              <label>Client Phone:</label>
+              <input
+                type="text"
+                id="client_phone"
+                class="tm_form_input"
+                placeholder="+01 983 345 213"
+              />
+            </div>
+            <div class="tm_form_group">
+              <label>Payment Method:</label>
+              <select id="payment_method" class="tm_form_input">
+                <option value="UPI">UPI</option>
+                <option value="Bank">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="PayPal">PayPal</option>
+              </select>
+            </div>
+            <div class="tm_form_group">
+              <label>UPI ID (if UPI selected):</label>
+              <input
+                type="text"
+                id="upi_id"
+                class="tm_form_input"
+                placeholder="yourname@paytm"
+              />
+            </div>
+          </div>
+
+          <div class="tm_form_section tm_full_width">
+            <h3>Invoice Items</h3>
+            <div id="invoice_items">
+              <div class="tm_item_row">
+                <input
+                  type="text"
+                  class="tm_form_input item_description"
+                  placeholder="Description"
+                />
+                <input
+                  type="number"
+                  class="tm_form_input item_price"
+                  placeholder="Price"
+                  step="0.01"
+                />
+                <input
+                  type="number"
+                  class="tm_form_input item_qty"
+                  placeholder="Qty"
+                  min="1"
+                />
+                <button type="button" class="tm_remove_item">Remove</button>
+              </div>
+            </div>
+            <button type="button" id="add_item" class="tm_btn tm_color1">
+              Add Item
+            </button>
+          </div>
+
+          <div class="tm_form_section">
+            <h3>Tax & Total</h3>
+            <div class="tm_form_group">
+              <label>Tax Rate (%):</label>
+              <input
+                type="number"
+                id="tax_rate"
+                class="tm_form_input"
+                placeholder="5"
+                step="0.01"
+                min="0"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="tm_form_actions">
+          <button type="button" id="generate_invoice" class="tm_btn tm_color2">
+            Generate Invoice
+          </button>
+          <button type="button" id="tm_history_btn" class="tm_btn tm_color1">
+            View History
+          </button>
+          <button type="button" id="reset_form" class="tm_btn tm_color3">
+            Reset Form
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Invoice History Section -->
+    <div class="tm_history_wrap" id="tm_history_section" style="display: none;">
+      <div class="tm_history_container">
+        <div class="tm_history_header">
+          <h2 class="tm_history_title">Invoice History</h2>
+          <p class="tm_history_subtitle">Total Invoices: <span id="history_count">0</span></p>
+          <div class="tm_history_actions">
+            <button type="button" id="tm_back_to_form" class="tm_btn tm_color1">
+              Create New Invoice
+            </button>
+          </div>
+        </div>
+        
+        <div class="tm_history_table">
+          <div class="tm_table tm_style1">
+            <div class="tm_round_border tm_accent_border_20 tm_radius_0">
+              <div class="tm_table_responsive">
+                <table>
+                  <thead>
+                    <tr class="tm_accent_bg">
+                      <th class="tm_width_1 tm_semi_bold tm_white_color">No.</th>
+                      <th class="tm_width_2 tm_semi_bold tm_white_color">Serial Number</th>
+                      <th class="tm_width_2 tm_semi_bold tm_white_color">Client Name</th>
+                      <th class="tm_width_2 tm_semi_bold tm_white_color">Amount</th>
+                      <th class="tm_width_2 tm_semi_bold tm_white_color">Date & Time</th>
+                      <th class="tm_width_2 tm_semi_bold tm_white_color">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history_table_body">
+                    <!-- Dynamic content will be inserted here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tm_container">
+      <div class="tm_invoice_wrap">
+        <div class="tm_invoice tm_style1 tm_radius_0" id="tm_download_section">
+          <div class="tm_invoice_in">
+            <div
+              class="tm_flex tm_flex_column_sm tm_justify_between tm_align_center tm_align_start_sm tm_f14 tm_white_color tm_accent_bg tm_medium tm_padd_8_20 tm_mb25"
+            >
+              <p class="tm_m0" id="display_date">Date: 12 July 2022</p>
+              <p class="tm_m0 tm_f18 tm_bold">Invoice</p>
+              <p class="tm_m0" id="display_serial">Serial No: LL230912</p>
+            </div>
+            <div
+              class="tm_grid_row tm_col_3 tm_padd_20 tm_border tm_accent_border_20 tm_accent_bg_10 tm_mb25 tm_align_center"
+            >
+              <div
+                class="tm_border_right tm_accent_border_20 tm_border_none_sm"
+              >
+                <div class="tm_logo">
+                  <img src="assets/img/webbrilliance.png" alt="Logo" />
+                </div>
+              </div>
+              <div
+                class="tm_border_right tm_accent_border_20 tm_border_none_sm"
+              >
+                <div id="display_company_address">
+                  90 Paul Street, London<br />England EC2A 4NE<br />United
+                  Kingdom
+                </div>
+              </div>
+              <div>
+                <span id="display_company_phone">+01 983 345 213</span><br />
+                <span id="display_company_email">company@example.com</span
+                ><br />
+                <span id="display_company_website">www.company.com</span>
+              </div>
+            </div>
+            <div class="tm_padd_20 tm_border tm_accent_border_20 tm_mb25">
+              <p class="tm_primary_color tm_mb2 tm_f16 tm_bold">Bill To</p>
+              <div class="tm_grid_row tm_col_3 tm_align_center">
+                <div
+                  class="tm_border_right tm_accent_border_20 tm_border_none_sm"
+                >
+                  <div id="display_client_name">Lowell H. Dominguez</div>
+                  <div id="display_client_address">
+                    84 Spilman Street, London<br />CIF 675432098
+                  </div>
+                </div>
+                <div
+                  class="tm_border_right tm_accent_border_20 tm_border_none_sm"
+                >
+                  <span id="display_client_email">client@example.com</span
+                  ><br />
+                  <span id="display_client_phone">+01 983 345 213</span><br />
+                  <span id="display_client_website">www.client.com</span>
+                </div>
+                <div>
+                  <span id="display_invoice_date">Date: 05/04/2022</span><br />
+                  Total:
+                  <b class="tm_primary_color" id="display_grand_total">₹1732</b
+                  ><br />
+                  Payment Method: <span id="display_payment_method">Bank</span>
+                  <div id="display_upi_section" style="display: none">
+                    <br />UPI ID: <span id="display_upi_id"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tm_table tm_style1 tm_mb40">
+              <div class="tm_round_border tm_accent_border_20 tm_radius_0">
+                <div class="tm_table_responsive">
+                  <table>
+                    <thead>
+                      <tr class="tm_accent_bg">
+                        <th class="tm_width_1 tm_semi_bold tm_white_color">
+                          No.
+                        </th>
+                        <th class="tm_width_6 tm_semi_bold tm_white_color">
+                          Description
+                        </th>
+                        <th class="tm_width_2 tm_semi_bold tm_white_color">
+                          Price
+                        </th>
+                        <th class="tm_width_1 tm_semi_bold tm_white_color">
+                          Qty
+                        </th>
+                        <th
+                          class="tm_width_2 tm_semi_bold tm_white_color tm_text_right"
+                        >
+                          Total
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody id="invoice_table_body">
+                      <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="tm_invoice_footer">
+                <div class="tm_left_footer tm_mobile_hide"></div>
+                <div class="tm_right_footer">
+                  <table>
+                    <tbody>
+                      <tr
+                        class="tm_border_left tm_border_right tm_accent_border_20"
+                      >
+                        <td
+                          class="tm_width_3 tm_primary_color tm_accent_border_20 tm_border_none tm_bold"
+                        >
+                          Subtoal
+                        </td>
+                        <td
+                          class="tm_width_3 tm_primary_color tm_accent_border_20 tm_text_right tm_border_none tm_bold"
+                          id="display_subtotal"
+                        >
+                          ₹1650
+                        </td>
+                      </tr>
+                      <tr
+                        class="tm_border_left tm_border_right tm_accent_border_20"
+                      >
+                        <td
+                          class="tm_width_3 tm_primary_color tm_accent_border_20"
+                        >
+                          Tax
+                          <span class="tm_ternary_color" id="display_tax_rate"
+                            >(5%)</span
+                          >
+                        </td>
+                        <td
+                          class="tm_width_3 tm_primary_color tm_accent_border_20 tm_text_right"
+                          id="display_tax_amount"
+                        >
+                          +₹82
+                        </td>
+                      </tr>
+                      <tr
+                        class="tm_border_bottom tm_border_left tm_border_right tm_accent_border_20 tm_accent_bg"
+                      >
+                        <td
+                          class="tm_width_3 tm_bold tm_f16 tm_white_color tm_accent_border_20"
+                        >
+                          Grand Total
+                        </td>
+                        <td
+                          class="tm_width_3 tm_bold tm_f16 tm_white_color tm_accent_border_20 tm_text_right"
+                          id="display_total_amount"
+                        >
+                          ₹1732
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="tm_mb25">
+              <p class="tm_bold tm_primary_color tm_mb10">Payment Policy</p>
+              <ul class="tm_m0 tm_pl20">
+                <li>50% advance is required before starting the project.</li>
+                <li>
+                  Remaining 50% is due upon project completion, before final
+                  delivery.
+                </li>
+              </ul>
+            </div>
+            <div class="tm_mb25">
+              <p class="tm_bold tm_primary_color tm_mb10">
+                Refund & Cancellation Policy
+              </p>
+              <ul class="tm_m0 tm_pl20">
+                <li>
+                  No cancellations once the service has started or product is
+                  dispatched.
+                </li>
+                <li>
+                  Refunds are only applicable if the service/product is not
+                  delivered as promised.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="tm_invoice_btns tm_hide_print">
+          <a
+            href="javascript:void(0)"
+            id="tm_edit_btn"
+            class="tm_invoice_btn tm_color3"
+          >
+            <span class="tm_btn_icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="ionicon"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M384 224v184a40 40 0 01-40 40H104a40 40 0 01-40-40V168a40 40 0 0140-40h167.48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="32"
+                />
+                <path
+                  d="M459.94 53.25a16.06 16.06 0 00-23.22-.56L424.35 65a8 8 0 000 11.31l11.34 11.32a8 8 0 0011.34 0l12.06-12c6.1-6.09 6.67-16.01.85-22.38zM399.34 90L218.82 270.2a9 9 0 00-2.31 3.93L208.16 299a3.91 3.91 0 004.86 4.86l24.85-8.35a9 9 0 003.93-2.31L422 112.66a9 9 0 000-12.66l-9.95-10a9 9 0 00-12.71 0z"
+                />
+              </svg>
+            </span>
+            <span class="tm_btn_text">Edit</span>
+          </a>
+          <a
+            href="javascript:void(0)"
+            id="tm_history_btn"
+            class="tm_invoice_btn tm_color1"
+          >
+            <span class="tm_btn_icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="ionicon"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M80 212v236a16 16 0 0016 16h296a16 16 0 0016-16V212"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="32"
+                />
+                <path
+                  d="M160 160V96a16 16 0 0116-16h144a16 16 0 0116 16v64M80 212h352"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="32"
+                />
+              </svg>
+            </span>
+            <span class="tm_btn_text">History</span>
+          </a>
+          <a href="javascript:window.print()" class="tm_invoice_btn tm_color1">
+            <span class="tm_btn_icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="ionicon"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M384 368h24a40.12 40.12 0 0040-40V168a40.12 40.12 0 00-40-40H104a40.12 40.12 0 00-40 40v160a40.12 40.12 0 0040 40h24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-width="32"
+                />
+                <rect
+                  x="128"
+                  y="240"
+                  width="256"
+                  height="208"
+                  rx="24.32"
+                  ry="24.32"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-width="32"
+                />
+                <path
+                  d="M384 128v-24a40.12 40.12 0 00-40-40H168a40.12 40.12 0 00-40 40v24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-width="32"
+                />
+                <circle cx="392" cy="184" r="24" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="tm_btn_text">Print</span>
+          </a>
+          <button id="tm_download_btn" class="tm_invoice_btn tm_color2">
+            <span class="tm_btn_icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="ionicon"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M320 336h76c55 0 100-21.21 100-75.6s-53-73.47-96-75.6C391.11 99.74 329 48 256 48c-69 0-113.44 45.79-128 91.2-60 5.7-112 35.88-112 98.4S70 336 136 336h56M192 400.1l64 63.9 64-63.9M256 224v224.03"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="32"
+                />
+              </svg>
+            </span>
+            <span class="tm_btn_text">Download</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <script
+      data-cfasync="false"
+      src="../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement('script');
+            d.innerHTML =
+              "window.__CF$cv$params={r:'96a628f3e84cd4a5',t:'MTc1NDM5NTQ5Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/b/scripts/jsd/8359bcf47b68/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName('head')[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement('iframe');
+          a.height = 1;
+          a.width = 1;
+          a.style.position = 'absolute';
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = 'none';
+          a.style.visibility = 'hidden';
+          document.body.appendChild(a);
+          if ('loading' !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener('DOMContentLoaded', c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              'loading' !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
+      integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
+      data-cf-beacon='{"rayId":"96a628f3e84cd4a5","version":"2025.7.0","r":1,"serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"6f756f02820545e3be40ddc6eb6154c3","b":1}'
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
